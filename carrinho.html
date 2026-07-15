@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carrinho de compras — Cheshire's Plushies">
+  <title>Carrinho — Cheshire's Plushies</title>
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/carrinho.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <a href="index.html" class="logo">Cheshire's <span>Plushies</span></a>
+
+    <button class="hamburger" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="rank.html">Ranking</a></li>
+      <li><a href="galeria.html">Galeria</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="carrinho.html">🛒 Carrinho</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ===== CARRINHO ===== -->
+    <section class="carrinho">
+      <div class="container">
+
+        <h1 class="section-titulo" data-aos="fade-up">Meu Carrinho</h1>
+
+        <div class="carrinho-grid" data-aos="fade-up">
+
+          <!-- Lista de itens: preenchida dinamicamente por js/pages/carrinho.js
+               a partir do GET /api/carrinho (carrinho real do usuário logado) -->
+          <div class="carrinho-itens" id="carrinho-itens">
+            <p id="carrinho-carregando">Carregando seu carrinho...</p>
+
+            <!-- Mensagem carrinho vazio -->
+            <div class="carrinho-vazio" id="carrinho-vazio" style="display:none;">
+              <p>😢 Seu carrinho está vazio.</p>
+              <a href="catalogo.html" class="btn btn-primario">Ver catálogo</a>
+            </div>
+          </div>
+
+          <!-- Resumo do pedido -->
+          <div class="carrinho-resumo">
+            <h2>Resumo do Pedido</h2>
+
+            <div class="resumo-linha">
+              <span>Subtotal</span>
+              <strong id="subtotal">R$ 540,40</strong>
+            </div>
+
+            <div class="resumo-linha">
+              <span>Frete</span>
+              <strong id="frete">R$ 25,00</strong>
+            </div>
+
+            <div class="resumo-linha resumo-total">
+              <span>Total</span>
+              <strong id="total">R$ 565,40</strong>
+            </div>
+
+            <button class="btn btn-primario btn-finalizar">
+              Finalizar Compra
+            </button>
+
+            <a href="catalogo.html" class="btn btn-secundario btn-continuar">
+              Continuar Comprando
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>Cheshire's Plushies</h3>
+        <p>Pelúcias raras e mágicas para colecionadores apaixonados.</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="rank.html">Ranking</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <p>contato@cheshiresplushies.com</p>
+        <p>Segunda a Sexta, 9h às 18h</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Cheshire's Plushies. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/carrinho.js"></script>
+
+</body>
+</html>

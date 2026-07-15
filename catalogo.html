@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de pelúcias raras — Cheshire's Plushies">
+  <title>Catálogo — Cheshire's Plushies</title>
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/catalogo.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <a href="index.html" class="logo">Cheshire's <span>Plushies</span></a>
+
+    <button class="hamburger" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="rank.html">Ranking</a></li>
+      <li><a href="galeria.html">Galeria</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="carrinho.html">🛒 Carrinho</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ===== FILTROS ===== -->
+    <section class="catalogo-filtros">
+      <div class="container">
+        <h1 class="section-titulo" data-aos="fade-up">Catálogo</h1>
+
+        <div class="filtros-area" data-aos="fade-up">
+          <div class="filtros-selects">
+
+            <select id="filtro-categoria" class="filtro-select">
+              <option value="">Categoria ▾</option>
+              <option value="fnaf">Five Nights at Freddy's</option>
+              <option value="sanrio">Sanrio</option>
+              <option value="touhou">TouHou</option>
+              <option value="disney">Disney</option>
+              <option value="outros">Outros</option>
+            </select>
+
+            <select id="filtro-preco" class="filtro-select">
+              <option value="">Preço ▾</option>
+              <option value="ate150">Até R$ 150</option>
+              <option value="150a250">R$ 150 a R$ 250</option>
+              <option value="acima250">Acima de R$ 250</option>
+            </select>
+
+            <select id="filtro-disponibilidade" class="filtro-select">
+              <option value="">Disponibilidade ▾</option>
+              <option value="disponivel">Disponível</option>
+              <option value="esgotado">Esgotado</option>
+              <option value="pre-venda">Pré-venda</option>
+            </select>
+
+          </div>
+
+          <input
+            type="search"
+            id="busca"
+            class="filtro-busca"
+            placeholder="Buscar..."
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== GRID DE PRODUTOS ===== -->
+    <section class="catalogo-grid">
+      <div class="container">
+        <div class="produtos-grid" id="produtos-grid">
+          <!-- Os cards de produto são inseridos aqui dinamicamente pelo js/pages/catalogo.js,
+               que busca os dados em tempo real na API (GET /api/produtos). -->
+          <p id="carregando-produtos">Carregando pelúcias...</p>
+        </div>
+
+        <!-- Mensagem de nenhum resultado -->
+        <p class="sem-resultados" id="sem-resultados" style="display:none;">
+          Nenhuma pelúcia encontrada com esses filtros. 🐾
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>Cheshire's Plushies</h3>
+        <p>Pelúcias raras e mágicas para colecionadores apaixonados.</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="rank.html">Ranking</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <p>contato@cheshiresplushies.com</p>
+        <p>Segunda a Sexta, 9h às 18h</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Cheshire's Plushies. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/catalogo.js"></script>
+
+</body>
+</html>

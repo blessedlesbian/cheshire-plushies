@@ -1,108 +1,115 @@
-# Cheshire's Plushies 🐾
+# Cheshire's Plushies
 
-Loja online de pelúcias colecionáveis (FNAF, Sanrio, TouHou e outros), com
-catálogo, carrinho, ranking de raridade, depoimentos e formulário de
-contato — agora ligada a um backend real (API REST) e um banco PostgreSQL.
+Aplicação web Full Stack de uma loja online de pelúcias colecionáveis e edições limitadas, desenvolvida com React, Node.js/Express e PostgreSQL.
 
-## Descrição do projeto
+- **Frontend:** _(a definir após deploy)_
+- **API:** _(a definir após deploy)_
 
-O site começou como um front estático (HTML/CSS/JS) com dados fixos no
-código. Nessa etapa, ele foi conectado a uma API REST própria: os produtos,
-depoimentos, equipe e ranking agora vêm do banco de dados, o formulário de
-contato grava as mensagens de verdade, e existe login, cadastro, carrinho
-persistente e finalização de pedido de verdade.
+## Integrante
 
-## Tecnologias utilizadas
+- Pedro Machado Nunes
 
-**Frontend:** HTML, CSS, JavaScript (jQuery), AOS, Swiper, SweetAlert2 —
-comunicação com o backend via `fetch` (arquivo `js/api.js`).
+## Descrição
 
-**Backend:** Node.js + Express (API REST), JWT (`jsonwebtoken`) para
-autenticação, `bcryptjs` para hash de senha.
+A Cheshire's Plushies é uma loja voltada para colecionadores de pelúcias raras (FNAF, Sanrio, TouHou, Disney, entre outras). O sistema permite:
 
-**Banco de dados:** PostgreSQL.
+- navegar pelo catálogo com filtros por categoria, faixa de preço, disponibilidade e busca;
+- consultar o ranking das pelúcias mais valorizadas com conversão de dólar para real em tempo real;
+- criar conta, fazer login e manter o carrinho salvo por usuário;
+- consultar endereço por CEP via ViaCEP e finalizar pedidos;
+- enviar mensagens pelo formulário de contato;
+- gerenciar produtos (cadastro, edição e exclusão) e ler/excluir mensagens no painel administrativo.
 
-## Estrutura do repositório
+## Tecnologias
 
-```
-cheshires_plushies/
-├── backend/                 # API REST (Node/Express)
+- **Frontend:** React 18, Vite, React Router, SweetAlert2, CSS
+- **Backend:** Node.js 20+, Express 5, `pg`, `jsonwebtoken`, `bcryptjs`, `express-rate-limit`, `cors`
+- **Banco de dados:** PostgreSQL (Neon em produção)
+- **APIs externas:** AwesomeAPI (cotação USD-BRL, com reserva em Open ER-API) e ViaCEP (consulta de endereço por CEP)
+- **Deploy:** Vercel (frontend), Render (backend) e Neon (banco de dados)
+
+## Estrutura
+
+```text
+├── backend/
+│   ├── src/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── app.js
+│   │   ├── config.js
+│   │   ├── db.js
+│   │   ├── errors.js
+│   │   ├── schema.sql
+│   │   ├── seed.js
+│   │   └── server.js
+│   └── test/
+├── frontend/
+│   ├── public/
 │   └── src/
-│       ├── routes/          # auth, produtos, categorias, depoimentos,
-│       │                      equipe, contato, carrinho, pedidos
-│       └── middleware/      # autenticação JWT
-├── database/
-│   └── schema.sql           # tabelas + dados iniciais (produtos, equipe, depoimentos)
-├── js/
-│   ├── api.js                # ponto único de comunicação com a API
-│   ├── main.js                # menu, AOS, estado de login no menu
-│   └── pages/                 # um arquivo por página (catalogo.js, carrinho.js, etc.)
-├── login.html / cadastro.html # páginas novas de autenticação
-└── *.html                     # páginas do site (agora consumindo a API)
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       └── styles/
+└── render.yaml
 ```
 
-## API REST — endpoints
+## Como executar localmente
 
-| Método | Rota                    | Autenticado | Descrição |
-|--------|--------------------------|:-----------:|-----------|
-| POST   | `/api/auth/registrar`    |             | Cria conta |
-| POST   | `/api/auth/login`        |             | Login (retorna JWT) |
-| GET    | `/api/produtos`          |             | Lista produtos (filtros: `categoria`, `preco`, `disponibilidade`, `busca`, `ordenar=rank`) |
-| GET    | `/api/produtos/:id`      |             | Detalhe de um produto |
-| GET    | `/api/categorias`        |             | Lista categorias |
-| GET    | `/api/depoimentos`       |             | Depoimentos aprovados |
-| POST   | `/api/depoimentos`       | ✅          | Cliente logado envia uma avaliação |
-| GET    | `/api/equipe`            |             | Membros da equipe |
-| POST   | `/api/contato`           |             | Salva mensagem do formulário |
-| GET/POST/PUT/DELETE | `/api/carrinho` | ✅          | Carrinho do usuário logado |
-| POST   | `/api/pedidos`           | ✅          | Finaliza a compra (checkout) |
-| GET    | `/api/pedidos`           | ✅          | Histórico de pedidos |
+Pré-requisitos: Node.js 20+ e PostgreSQL (local ou no Neon).
 
-## Instruções para execução local
+### Backend
 
-### 1. Banco de dados
-Crie um banco PostgreSQL (local ou gratuito no [Neon](https://neon.tech)) e
-rode `database/schema.sql` nele.
-
-### 2. Backend
 ```bash
 cd backend
-cp .env.example .env
-# edite o .env com sua DATABASE_URL e um JWT_SECRET
 npm install
+cp .env.example .env
+npm start
+```
+
+Configure `DATABASE_URL` e `JWT_SECRET` no `.env`. Na primeira execução, as tabelas, os produtos iniciais e a conta de administrador são criados automaticamente.
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
 npm run dev
 ```
-API disponível em `http://localhost:4000`.
 
-### 3. Frontend
-O frontend é estático — não precisa de build. Basta abrir os arquivos
-`.html` com um servidor local (ex: extensão **Live Server** do VS Code, ou
-`npx serve .` dentro da pasta do projeto), com o backend rodando em
-paralelo.
+Defina `VITE_API_URL=http://localhost:3000` no `.env` do frontend e acesse `http://localhost:5173`.
 
-Por padrão, `js/api.js` aponta para `http://localhost:4000/api`. Se o
-backend estiver em outro endereço, edite a constante `API_URL` no topo
-desse arquivo.
+### Acesso administrativo padrão (ambiente local)
 
-> **Importante:** login, cadastro, carrinho, checkout e envio de avaliação
-> exigem que o backend esteja rodando. Catálogo, ranking, depoimentos,
-> equipe e contato também dependem da API — se o backend estiver
-> desligado, essas seções mostram uma mensagem de erro amigável em vez de
-> travar a página.
+- **E-mail:** `admin@cheshire.com`
+- **Senha:** `admin123`
 
-## Deploy (hospedagem gratuita)
+Em produção, configure `ADMIN_EMAIL` e `ADMIN_SENHA` nas variáveis de ambiente do servidor.
 
-| Camada    | Serviço |
-|-----------|---------|
-| Banco     | [Neon](https://neon.tech) |
-| Backend   | [Render](https://render.com) |
-| Frontend  | [Vercel](https://vercel.com) ou [Netlify](https://netlify.com) (hospedagem estática) |
+### Testes do backend
 
-Depois do deploy do backend, atualize `API_URL` em `js/api.js` para a URL
-pública do Render, e `FRONTEND_URL` nas variáveis de ambiente do backend
-para a URL pública do frontend (necessário para o CORS funcionar).
+Execute usando um banco PostgreSQL separado para testes (as tabelas são recriadas):
 
-## Integrantes
+```bash
+cd backend
+DATABASE_URL=postgresql://usuario:senha@localhost:5432/cheshire_test npm test
+```
 
-- [Nome do integrante 1]
-- [Nome do integrante 2]
+## Endpoints da API
+
+| Método | Rota | Acesso |
+|---|---|---|
+| POST | `/api/auth/register` | Público |
+| POST | `/api/auth/login` | Público |
+| GET | `/api/auth/me` | Autenticado |
+| GET | `/api/produtos` | Público |
+| GET | `/api/produtos/:id` | Público |
+| POST / PUT / DELETE | `/api/produtos[/:id]` | Admin |
+| GET / POST / PUT / DELETE | `/api/carrinho[/:produtoId]` | Autenticado |
+| GET / POST | `/api/pedidos` | Autenticado |
+| POST | `/api/contato` | Público |
+| GET / DELETE | `/api/contato[/:id]` | Admin |
+| GET | `/api/cotacao` | Público |
+| GET | `/api/cep/:cep` | Público |
+| GET | `/api/ranking` | Público |

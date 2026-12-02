@@ -1,0 +1,338 @@
+/* ================================
+   CHESHIRE'S PLUSHIES — home.css
+================================ */
+
+/* --- Hero --- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: 8rem 2rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 2rem;
+}
+
+.hero-conteudo {
+  flex: 1;
+}
+
+.hero-conteudo h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 3rem;
+  color: var(--cor-texto);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.hero-conteudo h1 span {
+  color: var(--cor-primaria);
+}
+
+.hero-conteudo p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+.hero-botoes {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-imagem {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-imagem img {
+  max-width: 450px;
+  width: 100%;
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+/* Animação de flutuar */
+@keyframes flutuar {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* --- Hero Responsivo --- */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 6rem;
+  }
+
+  .hero-conteudo h1 {
+    font-size: 2rem;
+  }
+
+  .hero-conteudo p {
+    max-width: 100%;
+  }
+
+  .hero-botoes {
+    justify-content: center;
+  }
+}
+
+/* --- Destaques --- */
+.destaques {
+  padding: 5rem 0;
+  background-color: var(--cor-branco);
+}
+
+.destaques-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* --- Card de Produto --- */
+.card-produto {
+  border-radius: var(--borda-radius);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicao);
+  background-color: var(--cor-branco);
+}
+
+.card-produto:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(123, 47, 190, 0.2);
+}
+
+.card-imagem {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-imagem img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: var(--transicao);
+}
+
+.card-produto:hover .card-imagem img {
+  transform: scale(1.05);
+}
+
+.card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-rosa    { background-color: var(--cor-secundaria); }
+.badge-dourado { background-color: var(--cor-destaque); color: var(--cor-texto); }
+
+.card-info {
+  padding: 1.25rem;
+}
+
+.card-info h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.25rem;
+}
+
+.card-info p {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.card-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-rodape strong {
+  font-size: 1.2rem;
+  color: var(--cor-texto);
+}
+
+.destaques-rodape {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* --- Destaques Responsivo --- */
+@media (max-width: 768px) {
+  .destaques-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* --- Diferenciais --- */
+.diferenciais {
+  padding: 5rem 0;
+}
+
+.diferenciais-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.diferencial-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-radius: var(--borda-radius);
+  background-color: var(--cor-branco);
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicao);
+}
+
+.diferencial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(123, 47, 190, 0.2);
+}
+
+.diferencial-icone {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.diferencial-card h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.75rem;
+}
+
+.diferencial-card p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* --- Diferenciais Responsivo --- */
+@media (max-width: 768px) {
+  .diferenciais-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .diferenciais-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- CTA --- */
+.cta {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+  margin-top: 2rem;
+}
+
+.cta-conteudo {
+  text-align: center;
+  color: var(--cor-branco);
+}
+
+.cta-conteudo h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.cta-conteudo p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.cta .btn-primario {
+  background-color: var(--cor-branco);
+  color: var(--cor-primaria);
+}
+
+.cta .btn-primario:hover {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto);
+}
+
+/* --- CTA Responsivo --- */
+@media (max-width: 768px) {
+  .cta-conteudo h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* --- Depoimentos --- */
+.depoimentos {
+  padding: 5rem 0;
+  background-color: var(--cor-branco);
+}
+
+.depoimentos-swiper {
+  padding: 2rem 1rem 4rem !important;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.depoimento-card {
+  background-color: var(--cor-fundo);
+  border-radius: var(--borda-radius);
+  padding: 2rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.depoimento-topo {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.depoimento-topo img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--cor-primaria);
+}
+
+.depoimento-estrelas {
+  font-size: 1.2rem;
+}
+
+.depoimento-card p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.8;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.depoimento-card strong {
+  color: var(--cor-primaria);
+  font-family: var(--fonte-titulo);
+}
+
+/* Cores do Swiper */
+.swiper-button-prev,
+.swiper-button-next {
+  color: var(--cor-primaria) !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: var(--cor-primaria) !important;
+}

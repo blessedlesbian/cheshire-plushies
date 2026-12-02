@@ -1,0 +1,51 @@
+export const produtosIniciais = [
+  {
+    nome: 'Freddy Fazbear',
+    descricao: 'Pelúcia colecionável do icônico urso animatrônico de Five Nights at Freddy\'s. Acabamento premium, ideal para quem coleciona o universo FNAF.',
+    categoria: 'fnaf', preco: 150.5, disponibilidade: 'disponivel',
+    badge: 'Novo', badge_cor: 'roxo', imagem: '/img/produtos/freddy.jpg',
+    ano: 2022, valor_usd: 45, destaque: true,
+  },
+  {
+    nome: 'Kuromi de Vestido Lilás',
+    descricao: 'Pelúcia importada exclusiva da Kuromi, da Sanrio, vestindo um delicado vestido lilás. Peça rara para fãs da personagem.',
+    categoria: 'sanrio', preco: 250, disponibilidade: 'disponivel',
+    badge: 'Raro', badge_cor: 'rosa', imagem: '/img/produtos/kuromi.jpg',
+    ano: 2021, valor_usd: 75, destaque: true,
+  },
+  {
+    nome: 'TouHou - Fumo da Hatsune Miku',
+    descricao: 'Fumo da Hatsune Miku em série especial numerada. Um dos itens mais disputados da nossa coleção TouHou.',
+    categoria: 'touhou', preco: 290, disponibilidade: 'pre-venda',
+    badge: 'Exclusivo', badge_cor: 'dourado', imagem: '/img/produtos/touhou-miku.png',
+    ano: 2023, valor_usd: 60, destaque: true,
+  },
+  {
+    nome: 'Gato Cheshire - Alice no País das Maravilhas',
+    descricao: 'O sorridente Gato de Cheshire, clássico da literatura e inspiração do nome da nossa loja. Misterioso, encantador e muito macio.',
+    categoria: 'disney', preco: 139.9, disponibilidade: 'disponivel',
+    badge: 'Popular', badge_cor: 'roxo', imagem: '/img/produtos/cheshire.jpg',
+    ano: 2023, valor_usd: 40, destaque: false,
+  },
+  {
+    nome: 'TouHou - Fumo Reimu',
+    descricao: 'Fumo da Reimu Hakurei, a sacerdotisa de Hakurei. Edição especial que já esgotou — acompanhe o ranking para ver sua valorização.',
+    categoria: 'touhou', preco: 300, disponibilidade: 'esgotado',
+    badge: 'Esgotado', badge_cor: 'rosa', imagem: '/img/produtos/touhou-reimu.png',
+    ano: 2020, valor_usd: 95, destaque: false,
+  },
+  {
+    nome: 'TouHou - Fumo Marisa',
+    descricao: 'Fumo da Marisa Kirisame, a maga comum, com seu chapéu de bruxa e laço branco. Edição colecionável.',
+    categoria: 'touhou', preco: 280, disponibilidade: 'disponivel',
+    badge: 'Edição limitada', badge_cor: 'dourado', imagem: '/img/produtos/touhou-marisa.png',
+    ano: 2021, valor_usd: 70, destaque: false,
+  },
+  {
+    nome: 'TouHou - Fumo Reisen',
+    descricao: 'Fumo da Reisen Udongein Inaba, a coelha da Lua, com orelhas macias e olhar inconfundível.',
+    categoria: 'touhou', preco: 270, disponibilidade: 'disponivel',
+    badge: 'Novo', badge_cor: 'roxo', imagem: '/img/produtos/touhou-reisen.png',
+    ano: 2022, valor_usd: 55, destaque: false,
+  },
+];

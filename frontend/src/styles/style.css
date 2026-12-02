@@ -1,0 +1,266 @@
+/* ================================
+   CHESHIRE'S PLUSHIES — style.css
+   Estilos globais do projeto
+================================ */
+
+/* --- Importação de fontes externas (Google Fonts) --- */
+
+
+/* --- Variáveis globais --- */
+:root {
+  --cor-primaria:   #7B2FBE;
+  --cor-secundaria: #FF6B9D;
+  --cor-destaque:   #FFD700;
+  --cor-fundo:      #FDF6EC;
+  --cor-texto:      #2D2D2D;
+  --cor-branco:     #FFFFFF;
+
+  --fonte-titulo: 'Cinzel', serif;
+  --fonte-corpo:  'Nunito', sans-serif;
+
+  --sombra-suave: 0 4px 15px rgba(123, 47, 190, 0.15);
+  --borda-radius: 12px;
+  --transicao:    all 0.3s ease;
+}
+
+/* --- Reset básico --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* --- Navbar --- */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--cor-branco);
+  box-shadow: var(--sombra-suave);
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav .logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  color: var(--cor-primaria);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+nav .logo span {
+  color: var(--cor-secundaria);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul li a {
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  color: var(--cor-texto);
+  text-decoration: none;
+  transition: var(--transicao);
+  position: relative;
+}
+
+/* Efeito de sublinhado animado no hover */
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--cor-primaria);
+  transition: var(--transicao);
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: var(--cor-primaria);
+}
+
+/* Botão hamburguer (mobile) */
+nav .hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+nav .hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--cor-primaria);
+  border-radius: 3px;
+  transition: var(--transicao);
+}
+
+/* --- Footer --- */
+footer {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  padding: 3rem 2rem 1.5rem;
+  margin-top: 4rem;
+}
+
+footer .footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+footer h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--cor-destaque);
+  letter-spacing: 1px;
+}
+
+footer p,
+footer a {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  line-height: 2;
+  transition: var(--transicao);
+}
+
+footer a:hover {
+  color: var(--cor-destaque);
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer .footer-bottom {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- Botões --- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  border-radius: var(--borda-radius);
+  font-family: var(--fonte-corpo);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: var(--transicao);
+}
+
+.btn-primario {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+.btn-primario:hover {
+  background-color: #6a1fa8;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(123, 47, 190, 0.4);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--cor-primaria);
+  border: 2px solid var(--cor-primaria);
+}
+
+.btn-secundario:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  transform: translateY(-3px);
+}
+
+/* --- Utilitários --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  color: var(--cor-primaria);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitulo {
+  text-align: center;
+  color: #666;
+  margin-bottom: 3rem;
+  font-size: 1rem;
+}
+
+/* --- Media Query — Mobile First --- */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-branco);
+    padding: 1rem 2rem;
+    box-shadow: var(--sombra-suave);
+    gap: 1rem;
+  }
+
+  nav ul.aberto {
+    display: flex;
+  }
+
+  nav .hamburger {
+    display: flex;
+  }
+
+  footer .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-titulo {
+    font-size: 1.5rem;
+  }
+}

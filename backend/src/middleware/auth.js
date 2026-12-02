@@ -1,32 +1,42 @@
-import jwt from "jsonwebtoken";
+import jwt from 'jsonwebtoken';
+import { config } from '../config.js';
+import { ErroHttp } from '../errors.js';
 
-export function requireAuth(req, res, next) {
-  const header = req.headers.authorization;
-  if (!header || !header.startsWith("Bearer ")) {
-    return res.status(401).json({ error: "Token não informado." });
-  }
+export function gerarToken(usuario) {
+  return jwt.sign(
+    { sub: usuario.id, role: usuario.role, nome: usuario.nome },
+    config.jwtSecret,
+    { expiresIn: '7d' }
+  );
+}
 
-  const token = header.split(" ")[1];
+function lerToken(req) {
+  const cabecalho = req.headers.authorization || '';
+  const [tipo, token] = cabecalho.split(' ');
+  if (tipo !== 'Bearer' || !token) return null;
   try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = { id: payload.userId, nome: payload.nome, email: payload.email };
-    next();
+    const dados = jwt.verify(token, config.jwtSecret);
+    return { id: dados.sub, role: dados.role, nome: dados.nome };
   } catch {
-    return res.status(401).json({ error: "Token inválido ou expirado." });
+    return null;
   }
 }
 
-// Não bloqueia a requisição, mas preenche req.user se houver token válido.
-// Útil pra rotas que funcionam para visitante e para usuário logado.
-export function optionalAuth(req, _res, next) {
-  const header = req.headers.authorization;
-  if (header && header.startsWith("Bearer ")) {
-    try {
-      const payload = jwt.verify(header.split(" ")[1], process.env.JWT_SECRET);
-      req.user = { id: payload.userId, nome: payload.nome, email: payload.email };
-    } catch {
-      // token inválido: segue como visitante
-    }
+export function autenticar(req, _res, next) {
+  const usuario = lerToken(req);
+  if (!usuario) throw new ErroHttp(401, 'Faça login para continuar.');
+  req.usuario = usuario;
+  next();
+}
+
+export function autenticarOpcional(req, _res, next) {
+  req.usuario = lerToken(req);
+  next();
+}
+
+export function exigirAdmin(req, _res, next) {
+  if (req.usuario?.role !== 'admin') {
+    throw new ErroHttp(403, 'Acesso restrito a administradores.');
   }
   next();
 }

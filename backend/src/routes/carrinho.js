@@ -1,96 +1,82 @@
-import { Router } from "express";
-import pool from "../db.js";
-import { requireAuth } from "../middleware/auth.js";
+import { Router } from 'express';
+import { query } from '../db.js';
+import { config } from '../config.js';
+import { ErroHttp } from '../errors.js';
+import { autenticar } from '../middleware/auth.js';
 
 const router = Router();
-router.use(requireAuth);
+router.use(autenticar);
 
-const FRETE = 25.0;
-const FRETE_GRATIS_ACIMA_DE = 350.0;
-
-async function montarResumo(usuarioId) {
-  const itens = await pool.query(
-    `SELECT ci.id, ci.quantidade, p.id AS produto_id, p.nome, p.preco, p.imagem_url
-     FROM carrinho_itens ci
-     JOIN produtos p ON p.id = ci.produto_id
-     WHERE ci.usuario_id = $1
-     ORDER BY ci.created_at`,
-    [usuarioId]
-  );
-
-  const subtotal = itens.rows.reduce((soma, i) => soma + Number(i.preco) * i.quantidade, 0);
-  const frete = subtotal === 0 ? 0 : subtotal > FRETE_GRATIS_ACIMA_DE ? 0 : FRETE;
-
-  return { itens: itens.rows, subtotal, frete, total: subtotal + frete };
+export function calcularResumo(itens) {
+  const subtotal = Math.round(itens.reduce((s, i) => s + i.preco * i.quantidade, 0) * 100) / 100;
+  const frete = subtotal === 0 || subtotal > config.freteGratisAcima ? 0 : config.freteFixo;
+  return { subtotal, frete, total: Math.round((subtotal + frete) * 100) / 100 };
 }
 
-// GET /api/carrinho -> itens do usuário logado + resumo de valores
-router.get("/", async (req, res) => {
-  try {
-    res.json(await montarResumo(req.user.id));
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Erro ao buscar o carrinho." });
+export async function carregarCarrinho(usuarioId, executor = query) {
+  const { rows } = await executor(
+    `SELECT p.id AS produto_id, p.nome, p.descricao, p.preco, p.imagem, p.disponibilidade, c.quantidade
+       FROM carrinho_itens c JOIN produtos p ON p.id = c.produto_id
+      WHERE c.usuario_id = $1 ORDER BY c.id`,
+    [usuarioId]
+  );
+  return { itens: rows, ...calcularResumo(rows) };
+}
+
+function lerQuantidade(valor, padrao) {
+  const q = valor === undefined ? padrao : Number(valor);
+  if (!Number.isInteger(q) || q < 1 || q > config.limiteQuantidade) {
+    throw new ErroHttp(400, `Quantidade deve ser de 1 a ${config.limiteQuantidade}.`);
   }
+  return q;
+}
+
+function lerProdutoId(valor) {
+  const id = Number(valor);
+  if (!Number.isInteger(id) || id < 1) throw new ErroHttp(400, 'Produto inválido.');
+  return id;
+}
+
+router.get('/', async (req, res) => {
+  res.json(await carregarCarrinho(req.usuario.id));
 });
 
-// POST /api/carrinho -> adiciona (ou soma quantidade a) um produto
-router.post("/", async (req, res) => {
-  const { produto_id, quantidade } = req.body;
-  if (!produto_id) return res.status(400).json({ error: "produto_id é obrigatório." });
+router.post('/', async (req, res) => {
+  const produtoId = lerProdutoId(req.body?.produto_id);
+  const quantidade = lerQuantidade(req.body?.quantidade, 1);
 
-  try {
-    await pool.query(
-      `INSERT INTO carrinho_itens (usuario_id, produto_id, quantidade)
-       VALUES ($1, $2, $3)
-       ON CONFLICT (usuario_id, produto_id)
-       DO UPDATE SET quantidade = carrinho_itens.quantidade + EXCLUDED.quantidade`,
-      [req.user.id, produto_id, quantidade || 1]
-    );
-    res.status(201).json(await montarResumo(req.user.id));
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Erro ao adicionar item ao carrinho." });
-  }
+  const { rows } = await query('SELECT disponibilidade FROM produtos WHERE id = $1', [produtoId]);
+  if (!rows[0]) throw new ErroHttp(404, 'Produto não encontrado.');
+  if (rows[0].disponibilidade === 'esgotado') throw new ErroHttp(409, 'Este produto está esgotado.');
+
+  await query(
+    `INSERT INTO carrinho_itens (usuario_id, produto_id, quantidade) VALUES ($1, $2, $3)
+     ON CONFLICT (usuario_id, produto_id)
+     DO UPDATE SET quantidade = LEAST(carrinho_itens.quantidade + EXCLUDED.quantidade, $4)`,
+    [req.usuario.id, produtoId, quantidade, config.limiteQuantidade]
+  );
+  res.status(201).json(await carregarCarrinho(req.usuario.id));
 });
 
-// PUT /api/carrinho/:itemId -> atualiza quantidade
-router.put("/:itemId", async (req, res) => {
-  const { quantidade } = req.body;
-  if (!quantidade || quantidade < 1) {
-    return res.status(400).json({ error: "Quantidade inválida." });
-  }
-  try {
-    const atualizado = await pool.query(
-      `UPDATE carrinho_itens SET quantidade = $1
-       WHERE id = $2 AND usuario_id = $3 RETURNING id`,
-      [quantidade, req.params.itemId, req.user.id]
-    );
-    if (atualizado.rows.length === 0) {
-      return res.status(404).json({ error: "Item não encontrado no seu carrinho." });
-    }
-    res.json(await montarResumo(req.user.id));
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Erro ao atualizar o item." });
-  }
+router.put('/:produtoId', async (req, res) => {
+  const produtoId = lerProdutoId(req.params.produtoId);
+  const quantidade = lerQuantidade(req.body?.quantidade);
+  const { rowCount } = await query(
+    'UPDATE carrinho_itens SET quantidade = $1 WHERE usuario_id = $2 AND produto_id = $3',
+    [quantidade, req.usuario.id, produtoId]
+  );
+  if (!rowCount) throw new ErroHttp(404, 'Item não está no carrinho.');
+  res.json(await carregarCarrinho(req.usuario.id));
 });
 
-// DELETE /api/carrinho/:itemId -> remove item
-router.delete("/:itemId", async (req, res) => {
-  try {
-    const removido = await pool.query(
-      "DELETE FROM carrinho_itens WHERE id = $1 AND usuario_id = $2 RETURNING id",
-      [req.params.itemId, req.user.id]
-    );
-    if (removido.rows.length === 0) {
-      return res.status(404).json({ error: "Item não encontrado no seu carrinho." });
-    }
-    res.json(await montarResumo(req.user.id));
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Erro ao remover o item." });
-  }
+router.delete('/:produtoId', async (req, res) => {
+  const produtoId = lerProdutoId(req.params.produtoId);
+  const { rowCount } = await query(
+    'DELETE FROM carrinho_itens WHERE usuario_id = $1 AND produto_id = $2',
+    [req.usuario.id, produtoId]
+  );
+  if (!rowCount) throw new ErroHttp(404, 'Item não está no carrinho.');
+  res.json(await carregarCarrinho(req.usuario.id));
 });
 
 export default router;

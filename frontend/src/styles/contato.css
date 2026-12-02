@@ -1,0 +1,136 @@
+/* ================================
+   CHESHIRE'S PLUSHIES — contato.css
+================================ */
+
+.contato {
+  padding: 8rem 0 5rem;
+}
+
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+/* --- Formulário --- */
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.campo-grupo label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+  margin-bottom: 0.5rem;
+}
+
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  padding: 0.75rem 1rem;
+  border: 2px solid #ddd;
+  border-radius: var(--borda-radius);
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  color: var(--cor-texto);
+  background-color: var(--cor-branco);
+  transition: var(--transicao);
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(123, 47, 190, 0.15);
+}
+
+.campo-grupo input.invalido,
+.campo-grupo select.invalido,
+.campo-grupo textarea.invalido {
+  border-color: #e74c3c;
+}
+
+.campo-erro {
+  font-size: 0.8rem;
+  color: #e74c3c;
+  margin-top: 0.4rem;
+  min-height: 1rem;
+}
+
+/* Checkbox */
+.campo-checkbox {
+  flex-direction: row;
+  align-items: center;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cor-primaria);
+  cursor: pointer;
+}
+
+.btn-enviar {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* --- Informações --- */
+.contato-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card {
+  background-color: var(--cor-branco);
+  border-radius: var(--borda-radius);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicao);
+}
+
+.info-card:hover {
+  transform: translateX(5px);
+}
+
+.info-icone {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.info-card h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.25rem;
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 768px) {
+  .contato-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,189 @@
+/* ================================
+   CHESHIRE'S PLUSHIES — carrinho.css
+================================ */
+
+.carrinho {
+  padding: 8rem 0 5rem;
+}
+
+.carrinho-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+/* --- Itens --- */
+.carrinho-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #eee;
+  transition: var(--transicao);
+}
+
+.carrinho-item img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: var(--borda-radius);
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-info h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.25rem;
+}
+
+.item-info span {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* Quantidade */
+.item-quantidade {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-quantidade {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 50%;
+  background: none;
+  color: var(--cor-primaria);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transicao);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-quantidade:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+.quantidade {
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Preço */
+.item-preco strong {
+  font-size: 1.1rem;
+  color: var(--cor-texto);
+  white-space: nowrap;
+}
+
+/* Remover */
+.item-remover {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transicao);
+  padding: 0.25rem;
+}
+
+.item-remover:hover {
+  color: #e74c3c;
+  transform: rotate(90deg);
+}
+
+/* Carrinho vazio */
+.carrinho-vazio {
+  text-align: center;
+  padding: 3rem 0;
+  color: #888;
+  font-size: 1.1rem;
+}
+
+.carrinho-vazio p {
+  margin-bottom: 1.5rem;
+}
+
+/* --- Resumo --- */
+.carrinho-resumo {
+  background-color: var(--cor-branco);
+  border-radius: var(--borda-radius);
+  padding: 2rem;
+  box-shadow: var(--sombra-suave);
+  position: sticky;
+  top: 100px;
+}
+
+.carrinho-resumo h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--cor-primaria);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.resumo-linha {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.resumo-total {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+  padding-top: 1rem;
+  border-top: 2px solid var(--cor-primaria);
+  margin-top: 0.5rem;
+}
+
+.resumo-total strong {
+  color: var(--cor-primaria);
+  font-size: 1.3rem;
+}
+
+.btn-finalizar {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  font-size: 1rem;
+}
+
+.btn-continuar {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 768px) {
+  .carrinho-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carrinho-item {
+    flex-wrap: wrap;
+  }
+
+  .carrinho-resumo {
+    position: static;
+  }
+}

@@ -2,8 +2,8 @@
 
 Aplicação web Full Stack de uma loja online de pelúcias colecionáveis e edições limitadas, desenvolvida com React, Node.js/Express e PostgreSQL.
 
-- **Frontend:** _(a definir após deploy)_
-- **API:** _(a definir após deploy)_
+- **Frontend:** https://cheshireplushies.vercel.app
+- **API:** https://cheshire-plushies.onrender.com
 
 ## Integrante
 

@@ -11,16 +11,65 @@ const VAZIO = {
 };
 const IMAGENS = ['cheshire.jpg', 'freddy.jpg', 'kuromi.jpg', 'touhou-miku.png', 'touhou-reimu.png', 'touhou-marisa.png', 'touhou-reisen.png'];
 
+function converterImagem(arquivo) {
+  return new Promise((resolve, reject) => {
+    if (!arquivo.type.startsWith('image/')) {
+      reject(new Error('Selecione um arquivo de imagem (PNG, JPG ou WebP).'));
+      return;
+    }
+    const url = URL.createObjectURL(arquivo);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const max = 800;
+      const escala = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * escala));
+      canvas.height = Math.max(1, Math.round(img.height * escala));
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const manterTransparencia = arquivo.type === 'image/png' || arquivo.type === 'image/webp';
+      let dataUrl = canvas.toDataURL(manterTransparencia ? 'image/webp' : 'image/jpeg', 0.85);
+      if (manterTransparencia && !dataUrl.startsWith('data:image/webp')) {
+        dataUrl = canvas.toDataURL('image/png');
+      }
+      resolve(dataUrl);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Não foi possível ler a imagem selecionada.'));
+    };
+    img.src = url;
+  });
+}
+
 function FormProduto({ inicial, aoSalvar, aoCancelar }) {
   const [form, setForm] = useState({ ...VAZIO, ...inicial, ano: inicial?.ano ?? '', valor_usd: inicial?.valor_usd ?? '' });
   const [erros, setErros] = useState({});
   const [enviando, setEnviando] = useState(false);
+  const [nomeArquivo, setNomeArquivo] = useState('');
   const editando = Boolean(inicial?.id);
+  const ehUpload = form.imagem.startsWith('data:image/');
 
   const mudar = (c) => (e) => {
     setForm((f) => ({ ...f, [c]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
     setErros((x) => ({ ...x, [c]: '' }));
+    if (c === 'imagem') setNomeArquivo('');
   };
+
+  async function aoEscolherArquivo(e) {
+    const arquivo = e.target.files?.[0];
+    e.target.value = '';
+    if (!arquivo) return;
+    try {
+      const dataUrl = await converterImagem(arquivo);
+      setForm((f) => ({ ...f, imagem: dataUrl }));
+      setNomeArquivo(arquivo.name);
+      setErros((x) => ({ ...x, imagem: '' }));
+    } catch (err) {
+      setErros((x) => ({ ...x, imagem: err.message }));
+    }
+  }
 
   async function enviar(e) {
     e.preventDefault();
@@ -55,10 +104,24 @@ function FormProduto({ inicial, aoSalvar, aoCancelar }) {
         {campo('preco', 'Preço (R$) *', <input id="p-preco" type="number" step="0.01" min="0" value={form.preco} onChange={mudar('preco')} className={cls('preco')} />)}
         {campo('categoria', 'Categoria *', <select id="p-categoria" value={form.categoria} onChange={mudar('categoria')}>{CATEGORIAS.map((c) => <option key={c.valor} value={c.valor}>{c.nome}</option>)}</select>)}
         {campo('disponibilidade', 'Disponibilidade *', <select id="p-disponibilidade" value={form.disponibilidade} onChange={mudar('disponibilidade')}>{DISPONIBILIDADES.map((d) => <option key={d.valor} value={d.valor}>{d.nome}</option>)}</select>)}
-        {campo('imagem', 'Imagem (caminho ou URL) *', <>
-          <input id="p-imagem" list="imagens" value={form.imagem} onChange={mudar('imagem')} className={cls('imagem')} />
+        {campo('imagem', 'Imagem (upload, caminho ou URL) *', <div className="admin-imagem-campo">
+          <div className="admin-imagem-acoes">
+            {form.imagem && <img className="admin-img-preview" src={form.imagem} alt="Pré-visualização" />}
+            <label className="btn btn-secundario admin-upload-btn">
+              Enviar imagem
+              <input type="file" accept="image/*" hidden onChange={aoEscolherArquivo} />
+            </label>
+            {ehUpload && (
+              <button type="button" className="btn btn-secundario admin-upload-btn" onClick={() => { setForm((f) => ({ ...f, imagem: '' })); setNomeArquivo(''); }}>
+                Remover
+              </button>
+            )}
+          </div>
+          {ehUpload && <small className="admin-arquivo-nome">{nomeArquivo || 'Imagem enviada do computador'}</small>}
+          <input id="p-imagem" list="imagens" value={ehUpload ? '' : form.imagem} onChange={mudar('imagem')}
+            placeholder={ehUpload ? 'Ou cole uma URL para substituir' : '/img/produtos/... ou https://...'} className={cls('imagem')} />
           <datalist id="imagens">{IMAGENS.map((i) => <option key={i} value={`/img/produtos/${i}`} />)}</datalist>
-        </>)}
+        </div>)}
         {campo('badge', 'Selo (ex.: Novo, Raro)', <input id="p-badge" value={form.badge} onChange={mudar('badge')} maxLength={30} className={cls('badge')} />)}
         {campo('badge_cor', 'Cor do selo', <select id="p-badge_cor" value={form.badge_cor} onChange={mudar('badge_cor')}><option value="roxo">Roxo</option><option value="rosa">Rosa</option><option value="dourado">Dourado</option></select>)}
         {campo('ano', 'Ano de lançamento', <input id="p-ano" type="number" value={form.ano} onChange={mudar('ano')} className={cls('ano')} />)}

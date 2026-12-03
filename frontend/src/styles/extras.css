@@ -143,4 +143,9 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .admin-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 1.5rem; }
 .admin-form-botoes { display: flex; gap: 1rem; margin-top: 1.5rem; }
 .admin-form .campo-grupo textarea { resize: vertical; }
+.admin-imagem-campo { display: flex; flex-direction: column; gap: 0.5rem; }
+.admin-imagem-acoes { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.admin-img-preview { width: 56px; height: 56px; object-fit: contain; background: #faf5ff; border: 1px solid #e6d8f5; border-radius: 8px; }
+.admin-upload-btn { padding: 0.45rem 0.9rem; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; }
+.admin-arquivo-nome { font-size: 0.8rem; color: var(--cor-primaria); }
 @media (max-width: 768px) { .admin-form-grid { grid-template-columns: 1fr; } }

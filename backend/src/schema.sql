@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS produtos (
   disponibilidade  VARCHAR(12) NOT NULL DEFAULT 'disponivel' CHECK (disponibilidade IN ('disponivel', 'esgotado', 'pre-venda')),
   badge            VARCHAR(30) NOT NULL DEFAULT '',
   badge_cor        VARCHAR(10) NOT NULL DEFAULT 'roxo' CHECK (badge_cor IN ('roxo', 'rosa', 'dourado')),
-  imagem           VARCHAR(300) NOT NULL,
+  imagem           TEXT NOT NULL,
   ano              INTEGER,
   valor_usd        NUMERIC(10, 2) CHECK (valor_usd IS NULL OR valor_usd >= 0),
   destaque         BOOLEAN NOT NULL DEFAULT FALSE,

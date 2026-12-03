@@ -21,7 +21,7 @@ export function criarApp() {
       },
     })
   );
-  app.use(express.json({ limit: '100kb' }));
+  app.use(express.json({ limit: '2mb' }));
 
   app.get('/', (_req, res) => res.json({ nome: "Cheshire's Plushies API", status: 'ok' }));
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
@@ -41,6 +41,9 @@ export function criarApp() {
     }
     if (erro?.type === 'entity.parse.failed') {
       return res.status(400).json({ erro: 'JSON inválido.' });
+    }
+    if (erro?.type === 'entity.too.large') {
+      return res.status(413).json({ erro: 'Arquivo muito grande. Escolha uma imagem menor.' });
     }
     console.error(erro);
     res.status(500).json({ erro: 'Erro interno do servidor.' });

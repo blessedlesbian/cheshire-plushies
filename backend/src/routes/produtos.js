@@ -26,7 +26,9 @@ function validarProduto(corpo) {
   if (!CATEGORIAS.includes(categoria)) detalhes.categoria = 'Categoria inválida.';
   if (!DISPONIBILIDADES.includes(disponibilidade)) detalhes.disponibilidade = 'Disponibilidade inválida.';
   if (corpo?.preco === '' || corpo?.preco == null || !Number.isFinite(preco) || preco < 0) detalhes.preco = 'Preço inválido.';
-  if (!imagem) detalhes.imagem = 'Informe o caminho ou a URL da imagem.';
+  if (!imagem) detalhes.imagem = 'Informe uma imagem (upload, caminho ou URL).';
+  else if (!/^(\/|https?:\/\/|data:image\/)/i.test(imagem)) detalhes.imagem = 'Formato de imagem inválido.';
+  else if (imagem.length > 1_500_000) detalhes.imagem = 'Imagem muito grande.';
   if (badge.length > 30) detalhes.badge = 'Selo deve ter até 30 caracteres.';
   if (!CORES.includes(badgeCor)) detalhes.badge_cor = 'Cor do selo inválida.';
   if (ano !== null && (!Number.isInteger(ano) || ano < 1900 || ano > 2100)) detalhes.ano = 'Ano inválido.';

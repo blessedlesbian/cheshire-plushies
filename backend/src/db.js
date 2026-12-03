@@ -28,6 +28,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export async function iniciarBanco() {
   const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
   await pool.query(schema);
+  await pool.query('ALTER TABLE produtos ALTER COLUMN imagem TYPE TEXT');
 
   const { rowCount } = await pool.query('SELECT 1 FROM usuarios WHERE email = $1', [config.admin.email]);
   if (rowCount === 0) {
